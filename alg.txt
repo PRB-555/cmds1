@@ -1,0 +1,47 @@
+### 1) Email Footprinting Using MXToolbox
+
+1. Isolate the target organization's domain name by stripping away the individual user's mailbox prefix.
+2. Query mail routing records to identify which internal or third-party servers handle incoming messages.
+3. Inspect anti-spoofing policies to evaluate how strictly the domain defends against email impersonation.
+4. Review domain registration history to verify ownership custody and the age of the infrastructure.
+5. Resolve the domain to its numeric IP address to pinpoint the underlying network hosting the service.
+
+
+
+### 2) Information Gathering Using Google Dorks
+
+1. Formulate targeted search filters to narrow public web indexes down to a specific domain and file format.
+2. Send automated search queries disguised as a standard web browser to retrieve raw search results cleanly.
+3. Extract exposed documents and spreadsheets to uncover public reports, metadata, or accidentally shared files.
+4. Scan for open directory listings that inadvertently expose raw server folders to the internet.
+5. Locate hidden login portals to map out potential entry points for user authentication.
+
+
+
+### 3) DNS Reconnaissance Using DNSRecon
+
+1. Enumerate standard domain records to build a baseline map of the target's primary servers and addresses.
+2. Attempt a full zone transfer to test whether misconfigured servers leak their entire internal directory of subdomains.
+3. Probe service records to discover specialized backend systems, such as messaging or directory infrastructure.
+4. Search public security certificate logs to uncover hidden or newly deployed subdomains.
+5. Cross-reference all discovered hostnames to construct a complete blueprint of the organization's external footprint.
+
+
+
+### 4) Website Information Gathering Using Netcraft
+
+1. Request only the invisible response headers from a web server to reveal its software identity without loading the full page.
+2. Resolve the website's domain name to its numeric IP address to identify the hosting network.
+3. Follow automatic web redirects to trace the path from unencrypted entry points to final secure destinations.
+4. Probe active web ports directly to fingerprint the exact version of the running server software.
+5. Analyze the gathered software versions and routing paths to spot outdated components or weak configurations.
+
+
+
+### 5) Network Information Gathering via WHOIS
+
+1. Query the domain's registration record to identify the governing registrar and administrative oversight.
+2. Look up specific IP addresses to determine their assigned network blocks and internal routing names.
+3. Map out address range boundaries to establish the exact size of the organization's internet footprint.
+4. Check registration creation dates to assess the historical longevity and stability of the network.
+5. Consolidate ownership details, IP ranges, and timelines to attribute infrastructure accurately to the target organization.
