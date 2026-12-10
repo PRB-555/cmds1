@@ -1,0 +1,47 @@
+### START 
+
+wsl --cd ~
+exit
+wsl --shutdown
+exit
+
+### 1) Email Footprinting Using MXToolbox
+
+D="XXX24bcgXXX@skasc.ac.in"; D=${D#*@}
+
+dig +short MX $D
+dig +short TXT $D _dmarc.$D
+whois $D | grep -iE "Registrar|Creation"
+host $D
+
+### 2) Information Gathering Using Google Dorks
+ 
+curl -sA Mozilla -d "q=site:nasa.gov+filetype:pdf" https://lite.duckduckgo.com/lite/ | grep -o 'nasa\.gov[^<]*\.pdf'
+curl -sA Mozilla -d "q=site:mit.edu+intitle:index+of" https://lite.duckduckgo.com/lite/ | grep -o 'mit\.edu[^<]*'
+curl -sA Mozilla -d "q=site:stanford.edu+inurl:login" https://lite.duckduckgo.com/lite/ | grep -o 'stanford\.edu[^<]*'
+curl -sA Mozilla -d "q=site:gov.in+filetype:xlsx" https://lite.duckduckgo.com/lite/ | grep -o 'gov\.in[^<]*\.xlsx'
+
+### 3) DNS Reconnaissance Using DNSRecon
+
+dnsrecon -d iana.org -t std
+
+dnsrecon -d zonetransfer.me -t axfr
+
+dnsrecon -d microsoft.com -t srv
+
+dnsrecon -d github.com -t crt
+
+
+### 4) Website Information Gathering Using Netcraft
+
+curl -sI https://nginx.org | grep -i server:
+host wikipedia.org
+curl -sIL http://bbc.com | grep -iE 'http/|server:'
+nmap -sV -p 80 iana.org
+
+### 5) Network Information Gathering via WHOIS
+
+whois icann.org | grep -i registrar:
+whois 1.1.1.1 | grep -iE 'inetnum|netname'
+whois 140.82.121.4 | grep -iE 'cidr|orgname'
+whois iitm.ac.in | grep -i creation
